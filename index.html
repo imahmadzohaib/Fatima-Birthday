@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Fatima! 🎂✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Drop your song at assets/music.mp3 -->
+  <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- Ambient Floating Hearts & Fireworks/Confetti Canvas -->
+  <div id="ambient-hearts" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Top-Right Controls -->
+  <div class="top-controls">
+    <button id="btn-audio" class="icon-btn" aria-label="Toggle Music" title="Toggle Music">
+      <span id="audio-icon">🔇</span>
+    </button>
+    <button id="btn-fullscreen" class="icon-btn" aria-label="Toggle Fullscreen" title="Fullscreen">
+      <span>⛶</span>
+    </button>
+  </div>
+
+  <main id="app">
+    <!-- STAGE 1: HEART PADLOCK PASSCODE -->
+    <section id="stage-1" class="stage active">
+      <div class="padlock-wrapper">
+        <div class="key-badge" aria-hidden="true">🔑</div>
+        <div class="heart-lock" id="heart-lock">
+          <div class="shackle"></div>
+          <div class="heart-body">
+            <span class="lock-hole"></span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="label-caps">ENTER PASSCODE</h2>
+
+      <div class="pin-slots" id="pin-slots">
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+      </div>
+
+      <p class="subtitle">Something special is waiting for Fatima ✨</p>
+      <p class="hint-text" id="pin-hint">Hint: Your birthday (0101)</p>
+
+      <div class="keypad" id="keypad">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <div class="key-empty"></div>
+        <button class="key" data-key="0">0</button>
+        <button class="key key-del" data-key="del" aria-label="Backspace">×</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: GREETING & RUNAWAY NO BUTTON -->
+    <section id="stage-2" class="stage">
+      <div class="bunting" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h1 class="cursive-title animate-pop">Happy Birthday,<br />Fatima</h1>
+
+      <div class="sticker-card float-slow">
+        <div class="bears-scene" aria-hidden="true">
+          <span class="bear">🐻</span>
+          <span class="cake-mini">🎂</span>
+          <span class="bear">🐼</span>
+        </div>
+        <div class="sparkles-row">✨ 💖 ✨</div>
+      </div>
+
+      <p class="question-text">Are you excited for what's next?</p>
+
+      <div class="choice-row">
+        <button id="btn-yes" class="btn-primary pulse-glow">Yes! 🎉</button>
+        <button id="btn-no" class="btn-secondary">No</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: BALLOON POPPING MINI-GAME -->
+    <section id="stage-3" class="stage">
+      <div class="counter-pill" id="balloon-counter">0/4 POPPED</div>
+      <h1 class="cursive-title">Pop all 4 balloons</h1>
+
+      <div class="balloon-grid" id="balloon-grid">
+        <div class="balloon-slot" data-word="You">
+          <button class="balloon b-blue" aria-label="Pop blue balloon"><span class="shine"></span></button>
+          <span class="revealed-word">You</span>
+        </div>
+        <div class="balloon-slot" data-word="are">
+          <button class="balloon b-pink" aria-label="Pop pink balloon"><span class="shine"></span></button>
+          <span class="revealed-word">are</span>
+        </div>
+        <div class="balloon-slot" data-word="so">
+          <button class="balloon b-green" aria-label="Pop green balloon"><span class="shine"></span></button>
+          <span class="revealed-word">so</span>
+        </div>
+        <div class="balloon-slot" data-word="special">
+          <button class="balloon b-purple" aria-label="Pop purple balloon"><span class="shine"></span></button>
+          <span class="revealed-word">special</span>
+        </div>
+      </div>
+
+      <div id="merged-phrase" class="merged-phrase hidden">You are so special 💖</div>
+    </section>
+
+    <!-- STAGE 4: INTERACTIVE CANDLE BLOWING -->
+    <section id="stage-4" class="stage">
+      <h1 class="cursive-title" id="candle-heading">Blow the candle</h1>
+
+      <div class="cake-stage" id="cake-tap-area" title="Blow into mic or tap candle">
+        <div class="candle-wrap">
+          <div class="flame" id="candle-flame">
+            <div class="flame-inner"></div>
+          </div>
+          <div class="smoke-container" id="smoke-container"></div>
+          <div class="wick"></div>
+          <div class="candle-stick"></div>
+        </div>
+        <div class="cake-top">
+          <div class="drip d1"></div>
+          <div class="drip d2"></div>
+          <div class="drip d3"></div>
+          <div class="drip d4"></div>
+        </div>
+        <div class="cake-base"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p class="mic-prompt" id="mic-prompt">🎙️ Blow into the mic (or tap the flame)</p>
+      <div class="wish-overlay hidden" id="wish-overlay">
+        <p class="wish-text">Close your eyes &amp; make a wish ✨</p>
+      </div>
+    </section>
+
+    <!-- STAGE 5: ROSE BOUQUET & FLOATING LOVE NOTES -->
+    <section id="stage-5" class="stage">
+      <h1 class="cursive-title">Your Rose Bouquet 🌹</h1>
+
+      <div class="bouquet-arena">
+        <div class="love-pill p1">Always yours 💜</div>
+        <div class="love-pill p2">You make my world beautiful</div>
+        <div class="love-pill p3">You are my calm &amp; joy ☀️</div>
+        <div class="love-pill p4">Happy Birthday, Fatima ❤️</div>
+        <div class="love-pill p5">So lucky to have you</div>
+        <div class="love-pill p6">My favorite person 💕</div>
+
+        <div class="bouquet-center float-slow">
+          <div class="roses-cluster">🌹🌹🌹<br />🌹🌹🌹🌹<br />🌹🌹🌹</div>
+          <div class="bouquet-wrap">🎀</div>
+        </div>
+
+        <div class="heart-tree left-tree" aria-hidden="true">🌸</div>
+        <div class="heart-tree right-tree" aria-hidden="true">🌸</div>
+      </div>
+
+      <button id="btn-bouquet-next" class="btn-primary">Next ✨</button>
+    </section>
+
+    <!-- STAGE 6: PROMISES I KEEP EVERY DAY -->
+    <section id="stage-promises" class="stage">
+      <h1 class="cursive-title">Promises Beyond Words 🤍</h1>
+      <p class="subtitle section-sub">There are 86,400 seconds in a day, and every single one is fuller because you are in this world. — From Haris Shah</p>
+
+      <div class="promises-grid">
+        <div class="promise-card">
+          <span class="promise-icon">🕰️</span>
+          <h3>My Time &amp; Presence</h3>
+          <p>In a busy world where everyone is rushing, I will always slow down for you. You will never have to face a tough day alone.</p>
+        </div>
+        <div class="promise-card">
+          <span class="promise-icon">🕊️</span>
+          <h3>Your Peace First</h3>
+          <p>Your peace of mind and your smile are what matter most to me. Protecting your happiness is my quiet promise.</p>
+        </div>
+        <div class="promise-card">
+          <span class="promise-icon">🌅</span>
+          <h3>Choosing You Daily</h3>
+          <p>Caring for you isn't just a feeling—it's a choice I make every single day, putting you above everything else.</p>
+        </div>
+        <div class="promise-card">
+          <span class="promise-icon">🌱</span>
+          <h3>Growing Together</h3>
+          <p>I don't just want to celebrate you today; I want to respect, support, and stand by you through every season of life.</p>
+        </div>
+      </div>
+
+      <button id="btn-promises-next" class="btn-primary">See Our Future Memories ✨</button>
+    </section>
+
+    <!-- STAGE 7: FUTURE MEMORIES POLAROID GRID -->
+    <section id="stage-memories" class="stage">
+      <h1 class="cursive-title">Memories We'll Make Soon 🤍</h1>
+      <p class="subtitle memory-sub">No photos of us yet... so here's a promise board for everything waiting ahead of us ✨</p>
+
+      <div class="polaroid-grid">
+        <div class="polaroid tilt-left">
+          <div class="polaroid-img-wrap scene-1">
+            <img src="assets/memories/memory-1.jpg" alt="Evening sky together" onerror="this.style.display='none'" />
+            <span class="scene-emoji">🌆✨</span>
+          </div>
+          <span class="polaroid-caption">Golden hour &amp; city lights</span>
+        </div>
+
+        <div class="polaroid tilt-right">
+          <div class="polaroid-img-wrap scene-2">
+            <img src="assets/memories/memory-2.jpg" alt="Laughing by the window" onerror="this.style.display='none'" />
+            <span class="scene-emoji">🪟💛</span>
+          </div>
+          <span class="polaroid-caption">Endless laughs together</span>
+        </div>
+
+        <div class="polaroid tilt-slight-left">
+          <div class="polaroid-img-wrap scene-3">
+            <img src="assets/memories/memory-3.jpg" alt="Sunset rooftop" onerror="this.style.display='none'" />
+            <span class="scene-emoji">🌇🤍</span>
+          </div>
+          <span class="polaroid-caption">Chasing sunsets with you</span>
+        </div>
+
+        <div class="polaroid tilt-right">
+          <div class="polaroid-img-wrap scene-4">
+            <img src="assets/memories/memory-4.jpg" alt="Park bench moment" onerror="this.style.display='none'" />
+            <span class="scene-emoji">🌸🪑</span>
+          </div>
+          <span class="polaroid-caption">Quiet walks &amp; long talks</span>
+        </div>
+
+        <div class="polaroid tilt-left">
+          <div class="polaroid-img-wrap scene-5">
+            <img src="assets/memories/memory-5.jpg" alt="Cozy reading night" onerror="this.style.display='none'" />
+            <span class="scene-emoji">📖🕯️</span>
+          </div>
+          <span class="polaroid-caption">Cozy nights &amp; stories</span>
+        </div>
+
+        <div class="polaroid tilt-slight-right">
+          <div class="polaroid-img-wrap scene-6">
+            <img src="assets/memories/memory-6.jpg" alt="Coffee date" onerror="this.style.display='none'" />
+            <span class="scene-emoji">☕💕</span>
+          </div>
+          <span class="polaroid-caption">Our first coffee date</span>
+        </div>
+      </div>
+
+      <button id="btn-memories-next" class="btn-primary">Read My Letter 💌</button>
+    </section>
+
+    <!-- STAGE 8: INTERACTIVE ENVELOPE -->
+    <section id="stage-6" class="stage">
+      <h1 class="cursive-title">A Message From My Heart</h1>
+
+      <div class="envelope-scene" id="envelope-trigger">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-letter-preview">For Fatima 💌</div>
+          <div class="env-pocket"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal">❤️</div>
+        </div>
+      </div>
+
+      <p class="subtitle pulse-text">Tap to open</p>
+    </section>
+
+    <!-- STAGE 9: TYPEWRITER BIRTHDAY LETTER -->
+    <section id="stage-7" class="stage">
+      <div class="letter-card" id="letter-card">
+        <div class="letter-heart-badge">💗</div>
+        <div class="letter-content" id="typewriter-text"></div>
+        <div class="letter-bunnies" aria-hidden="true">🐰🎂🐰</div>
+      </div>
+
+      <div class="letter-actions">
+        <button id="btn-skip-type" class="btn-ghost">Show full letter</button>
+        <button id="btn-letter-next" class="btn-primary hidden">One Last Surprise 🎁</button>
+      </div>
+    </section>
+
+    <!-- STAGE 10: FINAL GIFT BOX & FIREWORKS FINALE -->
+    <section id="stage-8" class="stage">
+      <div id="gift-intro">
+        <h1 class="cursive-title">One Last Thing...</h1>
+        <div class="gift-box wobble" id="gift-box">
+          <div class="gift-lid">
+            <div class="gift-bow">🎀</div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+          </div>
+        </div>
+        <p class="subtitle pulse-text">Tap the gift 🎁</p>
+      </div>
+
+      <div id="finale-card" class="finale-card hidden">
+        <div class="finale-stickers">🧸🎂🎁🐻</div>
+        <h2 class="finale-sub">With all my love and respect ❤️</h2>
+        <h1 class="cursive-title finale-main">Once again,<br />Happy Birthday Fatima!</h1>
+        <p class="finale-note">May every wish you made today come true ✨<br /><strong>— Haris Shah</strong></p>
+        <button id="btn-replay" class="btn-secondary">Replay Celebration 🔄</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
