@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <!-- Drop your song at assets/music.mp3 -->
@@ -148,59 +148,222 @@
       </div>
     </section>
 
-    <!-- STAGE 5: ROSE BOUQUET & FLOATING LOVE NOTES -->
+    <!-- STAGE 5: HEART OF ROSES & ORBITING LOVE NOTES -->
     <section id="stage-5" class="stage">
       <h1 class="cursive-title">Your Rose Bouquet 🌹</h1>
 
-      <div class="bouquet-arena">
-        <div class="love-pill p1">Always yours 💜</div>
-        <div class="love-pill p2">You make my world beautiful</div>
-        <div class="love-pill p3">You are my calm &amp; joy ☀️</div>
-        <div class="love-pill p4">Happy Birthday, Fatima ❤️</div>
-        <div class="love-pill p5">So lucky to have you</div>
-        <div class="love-pill p6">My favorite person 💕</div>
-
-        <div class="bouquet-center float-slow">
-          <div class="roses-cluster">🌹🌹🌹<br />🌹🌹🌹🌹<br />🌹🌹🌹</div>
-          <div class="bouquet-wrap">🎀</div>
+      <div class="bouquet-orbit-arena" id="bouquet-orbit-arena" title="Hover or hold to pause orbit">
+        <!-- Orbiting text pills ring -->
+        <div class="orbit-ring" id="orbit-ring">
+          <div class="orbit-item" style="--angle: 0deg;">
+            <div class="orbit-pill">Always yours 💜</div>
+          </div>
+          <div class="orbit-item" style="--angle: 60deg;">
+            <div class="orbit-pill">You make my world beautiful</div>
+          </div>
+          <div class="orbit-item" style="--angle: 120deg;">
+            <div class="orbit-pill">You are my calm &amp; joy ☀️</div>
+          </div>
+          <div class="orbit-item" style="--angle: 180deg;">
+            <div class="orbit-pill">Happy Birthday, Fatima ❤️</div>
+          </div>
+          <div class="orbit-item" style="--angle: 240deg;">
+            <div class="orbit-pill">So lucky to have you</div>
+          </div>
+          <div class="orbit-item" style="--angle: 300deg;">
+            <div class="orbit-pill">My favorite person 💕</div>
+          </div>
         </div>
 
-        <div class="heart-tree left-tree" aria-hidden="true">🌸</div>
-        <div class="heart-tree right-tree" aria-hidden="true">🌸</div>
+        <!-- Centered Heart Made of Roses (Pure SVG) -->
+        <div class="rose-heart-center" id="rose-heart-btn" title="Tap for sparkles!">
+          <svg viewBox="0 0 260 240" width="210" height="194" xmlns="http://www.w3.org/2000/svg" aria-label="Heart made of roses">
+            <defs>
+              <radialGradient id="heartGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff80ab" stop-opacity="0.55" />
+                <stop offset="70%" stop-color="#f8bbd0" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#f8bbd0" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="roseRed" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ff6b8b" />
+                <stop offset="55%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#881337" />
+              </radialGradient>
+              <radialGradient id="rosePink" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffd1dc" />
+                <stop offset="60%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#9f1239" />
+              </radialGradient>
+              <radialGradient id="roseDeep" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="55%" stop-color="#be123c" />
+                <stop offset="100%" stop-color="#4c0519" />
+              </radialGradient>
+              <g id="rose-bloom-red">
+                <circle r="19" fill="url(#roseRed)" />
+                <path d="M-11,-5 C-5,-14 7,-13 11,-4 C14,4 7,12 -3,11 C-11,10 -14,2 -11,-5 Z" fill="none" stroke="#ffd1dc" stroke-opacity="0.45" stroke-width="2" />
+                <path d="M-6,-2 C-2,-8 5,-7 6,-1 C7,4 2,8 -3,6 C-6,5 -7,1 -6,-2 Z" fill="none" stroke="#ffe4e6" stroke-opacity="0.65" stroke-width="1.8" />
+                <circle r="2.5" fill="#ffe4e6" opacity="0.7" />
+              </g>
+              <g id="rose-bloom-pink">
+                <circle r="17" fill="url(#rosePink)" />
+                <path d="M-10,-4 C-4,-12 6,-11 10,-3 C12,4 6,10 -2,9 C-9,8 -12,2 -10,-4 Z" fill="none" stroke="#fff1f2" stroke-opacity="0.55" stroke-width="1.8" />
+                <path d="M-5,-2 C-2,-6 4,-5 5,-1 C6,3 1,6 -2,5" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="1.5" />
+                <circle r="2" fill="#fff" opacity="0.8" />
+              </g>
+              <g id="rose-bloom-deep">
+                <circle r="18" fill="url(#roseDeep)" />
+                <path d="M-10,-4 C-4,-13 6,-12 10,-3 C13,4 6,11 -2,10 C-10,9 -13,2 -10,-4 Z" fill="none" stroke="#fecdd3" stroke-opacity="0.45" stroke-width="1.8" />
+                <path d="M-5,-2 C-2,-7 4,-6 5,-1 C6,3 2,6 -2,5" fill="none" stroke="#ffe4e6" stroke-opacity="0.6" stroke-width="1.5" />
+                <circle r="2" fill="#fecdd3" opacity="0.7" />
+              </g>
+            </defs>
+
+            <!-- Soft ambient glow -->
+            <ellipse cx="130" cy="122" rx="115" ry="102" fill="url(#heartGlow)" />
+
+            <!-- Peeking green leaves around the heart -->
+            <g fill="#4ade80" stroke="#166534" stroke-width="1.2" opacity="0.9">
+              <ellipse cx="52" cy="58" rx="16" ry="8" transform="rotate(-38 52 58)" />
+              <ellipse cx="208" cy="58" rx="16" ry="8" transform="rotate(38 208 58)" />
+              <ellipse cx="38" cy="108" rx="15" ry="7" transform="rotate(-18 38 108)" />
+              <ellipse cx="222" cy="108" rx="15" ry="7" transform="rotate(18 222 108)" />
+              <ellipse cx="64" cy="166" rx="14" ry="7" transform="rotate(32 64 166)" />
+              <ellipse cx="196" cy="166" rx="14" ry="7" transform="rotate(-32 196 166)" />
+              <ellipse cx="130" cy="214" rx="13" ry="6" transform="rotate(90 130 214)" />
+            </g>
+
+            <!-- Heart base shape -->
+            <path d="M130 202 C90 170 42 135 42 90 C42 60 66 42 92 42 C110 42 122 52 130 66 C138 52 150 42 168 42 C194 42 218 60 218 90 C218 135 170 170 130 202 Z" fill="#881337" opacity="0.88" />
+
+            <!-- Clustered Rose Blooms forming the Heart -->
+            <use href="#rose-bloom-deep" x="86" y="60" />
+            <use href="#rose-bloom-deep" x="174" y="60" />
+            <use href="#rose-bloom-red" x="62" y="84" />
+            <use href="#rose-bloom-red" x="198" y="84" />
+            <use href="#rose-bloom-pink" x="110" y="64" />
+            <use href="#rose-bloom-pink" x="150" y="64" />
+            <use href="#rose-bloom-red" x="130" y="80" />
+
+            <use href="#rose-bloom-deep" x="72" y="114" />
+            <use href="#rose-bloom-deep" x="188" y="114" />
+            <use href="#rose-bloom-pink" x="96" y="96" />
+            <use href="#rose-bloom-pink" x="164" y="96" />
+            <use href="#rose-bloom-red" x="130" y="108" />
+
+            <use href="#rose-bloom-red" x="88" y="138" />
+            <use href="#rose-bloom-red" x="172" y="138" />
+            <use href="#rose-bloom-pink" x="112" y="128" />
+            <use href="#rose-bloom-pink" x="148" y="128" />
+
+            <use href="#rose-bloom-deep" x="106" y="160" />
+            <use href="#rose-bloom-deep" x="154" y="160" />
+            <use href="#rose-bloom-red" x="130" y="152" />
+            <use href="#rose-bloom-pink" x="130" y="182" />
+          </svg>
+        </div>
       </div>
 
-      <button id="btn-bouquet-next" class="btn-primary">Next ✨</button>
+      <div class="orbit-controls">
+        <button id="btn-toggle-orbit" class="btn-ghost-pill">⏸ Pause Orbit</button>
+        <button id="btn-bouquet-next" class="btn-primary">Next ✨</button>
+      </div>
     </section>
 
-    <!-- STAGE 6: PROMISES I KEEP EVERY DAY -->
+    <!-- STAGE 6: PROMISES BEYOND WORDS (3D FLIP CARDS) -->
     <section id="stage-promises" class="stage">
       <h1 class="cursive-title">Promises Beyond Words 🤍</h1>
-      <p class="subtitle section-sub">There are 86,400 seconds in a day, and every single one is fuller because you are in this world. — From Haris Shah</p>
+      <p class="subtitle section-sub">There are 86,400 seconds in a day, and every single one is fuller because you are in this world.</p>
+      <div class="dedication-pill">— From Haris Shah</div>
 
-      <div class="promises-grid">
-        <div class="promise-card">
-          <span class="promise-icon">🕰️</span>
-          <h3>My Time &amp; Presence</h3>
-          <p>In a busy world where everyone is rushing, I will always slow down for you. You will never have to face a tough day alone.</p>
+      <div class="promise-progress-pill" id="promise-progress">0 / 4 Promises Opened</div>
+
+      <div class="promises-flip-grid" id="promises-grid">
+        <!-- Card 01 -->
+        <div class="flip-card" data-card="1" style="--delay: 0s;">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-num">01</span>
+              <div class="icon-circle">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <h3>My Time &amp; Presence</h3>
+              <span class="tap-hint">Tap to read ✨</span>
+            </div>
+            <div class="flip-back">
+              <span class="card-num">01</span>
+              <h3>My Time &amp; Presence</h3>
+              <p>In a busy world where everyone is rushing, I will always slow down for you. You will never have to face a tough day alone.</p>
+              <span class="kept-stamp">Kept for Fatima ✓</span>
+            </div>
+          </div>
         </div>
-        <div class="promise-card">
-          <span class="promise-icon">🕊️</span>
-          <h3>Your Peace First</h3>
-          <p>Your peace of mind and your smile are what matter most to me. Protecting your happiness is my quiet promise.</p>
+
+        <!-- Card 02 -->
+        <div class="flip-card" data-card="2" style="--delay: 0.12s;">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-num">02</span>
+              <div class="icon-circle">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.5 5c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3 4.1 0 6 4.2 4 7.5C19 16.5 12 21 12 21z"/></svg>
+              </div>
+              <h3>Your Peace First</h3>
+              <span class="tap-hint">Tap to read ✨</span>
+            </div>
+            <div class="flip-back">
+              <span class="card-num">02</span>
+              <h3>Your Peace First</h3>
+              <p>Your peace of mind and your smile are what matter most to me. Protecting your happiness is my quiet promise.</p>
+              <span class="kept-stamp">Kept for Fatima ✓</span>
+            </div>
+          </div>
         </div>
-        <div class="promise-card">
-          <span class="promise-icon">🌅</span>
-          <h3>Choosing You Daily</h3>
-          <p>Caring for you isn't just a feeling—it's a choice I make every single day, putting you above everything else.</p>
+
+        <!-- Card 03 -->
+        <div class="flip-card" data-card="3" style="--delay: 0.24s;">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-num">03</span>
+              <div class="icon-circle">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>
+              </div>
+              <h3>Choosing You Daily</h3>
+              <span class="tap-hint">Tap to read ✨</span>
+            </div>
+            <div class="flip-back">
+              <span class="card-num">03</span>
+              <h3>Choosing You Daily</h3>
+              <p>Caring for you isn't just a feeling—it's a choice I make every single day, putting you above everything else.</p>
+              <span class="kept-stamp">Kept for Fatima ✓</span>
+            </div>
+          </div>
         </div>
-        <div class="promise-card">
-          <span class="promise-icon">🌱</span>
-          <h3>Growing Together</h3>
-          <p>I don't just want to celebrate you today; I want to respect, support, and stand by you through every season of life.</p>
+
+        <!-- Card 04 -->
+        <div class="flip-card" data-card="4" style="--delay: 0.36s;">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-num">04</span>
+              <div class="icon-circle">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 4 3 8 9 8z"/><path d="M12 14c0-5 5-8 9-8 0 4-3 8-9 8z"/></svg>
+              </div>
+              <h3>Growing Together</h3>
+              <span class="tap-hint">Tap to read ✨</span>
+            </div>
+            <div class="flip-back">
+              <span class="card-num">04</span>
+              <h3>Growing Together</h3>
+              <p>I don't just want to celebrate you today; I want to respect, support, and stand by you through every season of life.</p>
+              <span class="kept-stamp">Kept for Fatima ✓</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <button id="btn-promises-next" class="btn-primary">See Our Future Memories ✨</button>
+      <div class="promises-actions">
+        <button id="btn-reveal-promises" class="btn-ghost-pill">Reveal All</button>
+        <button id="btn-promises-next" class="btn-primary">See Our Future Memories ✨</button>
+      </div>
     </section>
 
     <!-- STAGE 7: FUTURE MEMORIES POLAROID GRID -->
@@ -317,6 +480,6 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

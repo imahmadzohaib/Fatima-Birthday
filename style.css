@@ -6,7 +6,7 @@
   --rose: #e91e63;
   --rose-light: #ff6090;
   --cream: #fffdf9;
-  --glass: rgba(255, 255, 255, 0.8);
+  --glass: rgba(255, 255, 255, 0.78);
   --shadow: 0 12px 32px rgba(158, 25, 70, 0.16);
 }
 
@@ -124,8 +124,8 @@ body.wish-mode {
   font-size: clamp(2.1rem, 6.8vw, 3.2rem);
   color: var(--crimson);
   line-height: 1.15;
-  margin-bottom: 14px;
-  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+  margin-bottom: 12px;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
 }
 
 .subtitle {
@@ -136,10 +136,10 @@ body.wish-mode {
 }
 
 .section-sub, .memory-sub {
-  max-width: 420px;
+  max-width: 440px;
   font-size: 0.88rem;
-  margin-bottom: 16px;
-  line-height: 1.45;
+  margin-bottom: 10px;
+  line-height: 1.5;
 }
 
 .hidden {
@@ -222,6 +222,25 @@ body.wish-mode {
   text-decoration: underline;
   cursor: pointer;
   font-size: 0.9rem;
+}
+
+.btn-ghost-pill {
+  background: var(--glass);
+  border: 1.5px solid rgba(233, 30, 99, 0.25);
+  color: var(--crimson);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-ghost-pill:hover {
+  background: #fff;
+  transform: translateY(-1px);
 }
 
 /* STAGE 1: HEART PADLOCK */
@@ -664,109 +683,259 @@ body.wish-mode {
   animation: popIn 0.8s ease;
 }
 
-/* STAGE 5: ROSE BOUQUET */
-.bouquet-arena {
+/* STAGE 5: HEART OF ROSES WITH ORBITING TEXT PILLS */
+.bouquet-orbit-arena {
   position: relative;
-  width: 100%;
-  max-width: 390px;
-  height: 360px;
+  width: min(92vw, 430px);
+  height: min(92vw, 430px);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin: 4px 0 14px;
 }
 
-.roses-cluster {
-  font-size: 2.8rem;
-  line-height: 0.95;
-  filter: drop-shadow(0 10px 16px rgba(158, 25, 70, 0.25));
+.rose-heart-center {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  animation: heartPulse 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 12px 24px rgba(158, 25, 70, 0.28));
 }
 
-.bouquet-wrap {
-  font-size: 3rem;
-  margin-top: -10px;
+.rose-heart-center svg {
+  display: block;
+  width: clamp(160px, 44vw, 210px);
+  height: auto;
 }
 
-.love-pill {
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.orbit-ring {
   position: absolute;
-  background: rgba(255, 255, 255, 0.92);
+  inset: 0;
+  z-index: 3;
+  animation: orbitSpin 20s linear infinite;
+}
+
+.bouquet-orbit-arena:hover .orbit-ring,
+.bouquet-orbit-arena:hover .orbit-pill,
+.bouquet-orbit-arena.paused .orbit-ring,
+.bouquet-orbit-arena.paused .orbit-pill {
+  animation-play-state: paused;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  --radius: min(41vw, 174px);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius)));
+}
+
+.orbit-pill {
+  background: rgba(255, 255, 255, 0.94);
   color: var(--crimson);
-  padding: 8px 14px;
+  padding: 7px 14px;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(158, 25, 70, 0.14);
-  animation: floatSlow 3.2s ease-in-out infinite alternate;
   white-space: nowrap;
+  border: 1.5px solid rgba(233, 30, 99, 0.16);
+  box-shadow: 0 6px 16px rgba(158, 25, 70, 0.14);
+  transform: rotate(calc(-1 * var(--angle)));
+  animation: pillCounterSpin 20s linear infinite;
 }
 
-.p1 { top: 8px; left: 10px; }
-.p2 { top: 14px; right: 6px; animation-delay: 0.4s; }
-.p3 { top: 44%; left: 0; animation-delay: 0.8s; }
-.p4 { top: 44%; right: 0; animation-delay: 1.2s; }
-.p5 { bottom: 26px; left: 12px; animation-delay: 1.6s; }
-.p6 { bottom: 22px; right: 12px; animation-delay: 2s; }
-
-.heart-tree {
-  position: absolute;
-  bottom: 0;
-  font-size: 2.4rem;
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.left-tree { left: 8px; }
-.right-tree { right: 8px; }
+@keyframes pillCounterSpin {
+  from { transform: rotate(calc(-1 * var(--angle))) rotate(0deg); }
+  to { transform: rotate(calc(-1 * var(--angle))) rotate(-360deg); }
+}
 
-/* PROMISES BEYOND WORDS */
-.promises-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(145px, 210px));
+.orbit-controls {
+  display: flex;
+  align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 420px) {
+  .orbit-item { --radius: 40vw; }
+  .orbit-pill { font-size: 0.68rem; padding: 5px 10px; }
+}
+
+/* STAGE 6: PROMISES BEYOND WORDS (3D FLIP CARDS) */
+.dedication-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(233, 30, 99, 0.25);
+  color: var(--crimson);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-style: italic;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.promise-progress-pill {
+  background: var(--glass);
+  border: 1.5px solid #fff;
+  color: var(--rose);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(158, 25, 70, 0.1);
+}
+
+.promises-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 212px));
+  gap: 14px;
   margin-bottom: 18px;
+  perspective: 1000px;
 }
 
 @media (max-width: 390px) {
-  .promises-grid {
+  .promises-flip-grid {
     grid-template-columns: 1fr;
-    max-width: 320px;
+    width: 100%;
+    max-width: 280px;
   }
 }
 
-.promise-card {
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  border: 1.5px solid #fff;
-  border-radius: 18px;
-  padding: 14px 12px;
-  box-shadow: 0 8px 20px rgba(158, 25, 70, 0.12);
-  text-align: left;
-  transition: transform 0.2s ease;
+.flip-card {
+  height: 182px;
+  cursor: pointer;
+  perspective: 1000px;
+  opacity: 0;
+  transform: translateY(16px);
 }
 
-.promise-card:hover {
-  transform: translateY(-4px);
+.stage.active .flip-card {
+  animation: cardRevealIn 0.55s ease forwards;
+  animation-delay: var(--delay, 0s);
 }
 
-.promise-icon {
-  font-size: 1.35rem;
-  display: inline-block;
-  margin-bottom: 4px;
+@keyframes cardRevealIn {
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.promise-card h3 {
-  font-size: 0.9rem;
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(158, 25, 70, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(255, 240, 245, 0.92));
+  border-color: rgba(233, 30, 99, 0.28);
+  justify-content: space-between;
+}
+
+.card-num {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--rose);
-  margin-bottom: 4px;
+  color: rgba(158, 25, 70, 0.35);
+  letter-spacing: 1px;
 }
 
-.promise-card p {
-  font-size: 0.78rem;
-  line-height: 1.4;
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffe4ec;
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 14px rgba(233, 30, 99, 0.16);
+}
+
+.flip-front h3, .flip-back h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+.flip-back h3 {
+  color: var(--rose);
+  margin-top: 8px;
+}
+
+.flip-back p {
+  font-size: 0.76rem;
+  line-height: 1.5;
   font-weight: 600;
   color: #6d1231;
 }
 
-/* FUTURE MEMORIES POLAROID GRID */
+.tap-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--rose);
+  opacity: 0.85;
+}
+
+.kept-stamp {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.promises-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* STAGE 7: FUTURE MEMORIES POLAROID GRID */
 .polaroid-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(96px, 128px));

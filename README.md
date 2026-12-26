@@ -2,29 +2,18 @@
 
 An interactive, mobile-first birthday celebration web app built with pure HTML, CSS, and Vanilla JavaScript (ready for GitHub + Vercel static deployment).
 
-## Features
-- **Passcode Lock:** Heart padlock with keypad (`0101` for 1 Jan).
-- **Interactive Greeting:** Animated celebration bears and a playful runaway "No" button.
-- **Balloon Popping Mini-Game:** Pop all 4 balloons to reveal the hidden message.
-- **Candle Blowing:** Supports microphone blowing (with instant tap/click fallback).
-- **Rose Bouquet & Floating Notes:** Romantic animated bouquet.
-- **Promises Beyond Words:** Dedicated vow cards from **Haris Shah**.
-- **Future Memories Polaroid Grid:** Styled gradient fallbacks ready for your real photos.
-- **Interactive Envelope & Typewriter Letter:** Personalized letter signed by **Haris Shah**.
-- **Final Gift Box & Fireworks Grand Finale:** Continuous canvas fireworks and confetti.
+## What's New in v2
+- **Stage 5 (Your Rose Bouquet):** Pure inline SVG **Heart Made of Roses** pulsing gently in the center with 6 upright orbiting love-note pills + pause/resume button and tap-for-sparkles interaction.
+- **Stage 6 (Promises Beyond Words):** Upgraded to **3D flip-to-reveal frosted glass keepsake cards** with editorial numbering (`01`–`04`), SVG icon badges, staggered entrance animations, a **0 / 4 Promises Opened** progress pill, and **Reveal All / Reset Cards** toggle — signed by **Haris Shah**.
+- **Cache-busted links:** `style.css?v=2` and `script.js?v=2` so browsers immediately load the latest styles.
 
 ## How to Add Your Music & Photos
 1. **Background Music:** Drop your MP3 file into `assets/` and name it `music.mp3`.
 2. **Future Memory Photos (optional):** Drop up to 6 photos into `assets/memories/` named:
-   - `memory-1.jpg`
-   - `memory-2.jpg`
-   - `memory-3.jpg`
-   - `memory-4.jpg`
-   - `memory-5.jpg`
-   - `memory-6.jpg`
+   - `memory-1.jpg` through `memory-6.jpg`
    *(If any photo is missing, a dreamy gradient Polaroid card shows automatically.)*
 
 ## Deploy on GitHub & Vercel
-1. Upload all files inside this folder directly to your GitHub repository.
+1. Unzip this archive and upload all files directly to the root of your GitHub repository.
 2. Go to **Vercel → Add New Project → Import your repo**.
-3. Leave Build Command and Output Directory empty (static HTML/CSS/JS) and click **Deploy**.
+3. Leave Build Command and Output Directory empty and click **Deploy**.

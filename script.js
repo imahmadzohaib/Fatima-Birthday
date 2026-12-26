@@ -496,15 +496,76 @@ async function initMicrophoneBlow() {
 }
 
 /* =========================================================
-   STAGES 5 -> PROMISES -> MEMORIES -> ENVELOPE
+   STAGE 5: HEART OF ROSES INTERACTIONS
    ========================================================= */
+const orbitArena = document.getElementById("bouquet-orbit-arena");
+const btnToggleOrbit = document.getElementById("btn-toggle-orbit");
+let orbitPaused = false;
+
+btnToggleOrbit.addEventListener("click", () => {
+  orbitPaused = !orbitPaused;
+  orbitArena.classList.toggle("paused", orbitPaused);
+  btnToggleOrbit.textContent = orbitPaused ? "▶ Resume Orbit" : "⏸ Pause Orbit";
+});
+
+document.getElementById("rose-heart-btn").addEventListener("click", (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  playPopSound();
+  spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+});
+
 document.getElementById("btn-bouquet-next").addEventListener("click", () => {
   playTone(660, 0.12, "sine", 0.12);
   spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 40);
   goToStage("stage-promises");
 });
 
-document.getElementById("btn-promises-next").addEventListener("click", () => {
+/* =========================================================
+   STAGE 6: PROMISES 3D FLIP CARDS
+   ========================================================= */
+const promiseCards = document.querySelectorAll(".flip-card");
+const progressPill = document.getElementById("promise-progress");
+const btnRevealPromises = document.getElementById("btn-reveal-promises");
+const btnPromisesNext = document.getElementById("btn-promises-next");
+
+function updatePromiseProgress() {
+  const flippedCount = document.querySelectorAll(".flip-card.flipped").length;
+  progressPill.textContent = `${flippedCount} / 4 Promises Opened`;
+  btnRevealPromises.textContent = flippedCount === 4 ? "Reset Cards" : "Reveal All";
+  if (flippedCount === 4) {
+    btnPromisesNext.classList.add("pulse-glow");
+  } else {
+    btnPromisesNext.classList.remove("pulse-glow");
+  }
+}
+
+promiseCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    const wasFlipped = card.classList.contains("flipped");
+    card.classList.toggle("flipped");
+    playTone(wasFlipped ? 480 : 680, 0.1, "sine", 0.1);
+    if (!wasFlipped) {
+      const rect = card.getBoundingClientRect();
+      spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+    }
+    updatePromiseProgress();
+    if (document.querySelectorAll(".flip-card.flipped").length === 4 && !wasFlipped) {
+      playChime();
+    }
+  });
+});
+
+btnRevealPromises.addEventListener("click", () => {
+  const allOpen = document.querySelectorAll(".flip-card.flipped").length === 4;
+  promiseCards.forEach((c) => c.classList.toggle("flipped", !allOpen));
+  if (!allOpen) {
+    playChime();
+    spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 55);
+  }
+  updatePromiseProgress();
+});
+
+btnPromisesNext.addEventListener("click", () => {
   playTone(700, 0.12, "sine", 0.12);
   goToStage("stage-memories");
 });
